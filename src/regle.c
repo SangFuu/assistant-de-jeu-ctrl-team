@@ -27,13 +27,20 @@ bool cibleExact(int *score_now, int points_win, const int cible) {
 }
 
 int capitalJetons(int *capital, int var) {
-        *capital = *capital + var;
-        if (*capital <= 0) {
-            return *capital;
-        }
-        else {
-            return *capital;
-        }
+    //pour savoir le capital de jetons d'un joueur il faut son capital actuel sous forme de pointeur
+    //car on veut pouvoir le modifie en fonction de la variation donc le deuxieme parametre var
+    *capital = *capital + var;
+    //on modifie alors le capital actuel en fonction de si la variation est positive ou negative
+    if (*capital <= 0) {
+        //enfin on verifie si le capital est egale ou inferieur a 0 car un joueur avec un tel capital est eliminé
+        //on gerera ça dans le fichier assistant_ia.c
+        return *capital;
+        //on retourne son nv capital
+    }
+    else {
+        //meme cas si le capital est superieur car positif
+        return *capital;
+    }
 }
 
 int carteDetenues() {
