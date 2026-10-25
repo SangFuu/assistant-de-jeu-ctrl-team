@@ -38,6 +38,11 @@ int scoreCategories() {
 
 }
 
-int mancheGagnees() {
-
+int mancheGagnees(int manche_win, bool manche_gagnees) {
+    if (manche_gagnees == true) {
+        return manche_win++;
+    }
+    else {
+        return manche_win;
+    }
 }
