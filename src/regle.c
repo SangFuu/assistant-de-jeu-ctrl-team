@@ -26,8 +26,14 @@ bool cibleExact(int *score_now, int points_win, const int cible) {
     }
 }
 
-int capitalJetons() {
-
+int capitalJetons(int *capital, int var) {
+        *capital = *capital + var;
+        if (*capital <= 0) {
+            return *capital;
+        }
+        else {
+            return *capital;
+        }
 }
 
 int carteDetenues() {
