@@ -1,7 +1,3 @@
-//
-// Created by marwane on 25/10/2026.
-//
-
 #ifndef ASSISTANT_JEU_CTRL_TEAM_ASSISTANT_IA_H
 #define ASSISTANT_JEU_CTRL_TEAM_ASSISTANT_IA_H
 
