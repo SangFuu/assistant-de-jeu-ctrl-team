@@ -39,10 +39,15 @@ int scoreCategories() {
 }
 
 int mancheGagnees(int manche_win, bool manche_gagnees) {
+    //on prends en parametre le nombre de manche gagnees enfin on verifie si la manche jouee
+    //actuellement  est gagnee
     if (manche_gagnees == true) {
+        //ensuite on verifie donc si la manche est gagné
+        //si c'est le cas on ajoute + 1 au nombre de manche gagnée
         return manche_win++;
     }
     else {
+        //sinon on renvoie seulement le nombre de manche gagne initialement
         return manche_win;
     }
 }
