@@ -2,6 +2,7 @@
 #include "stdio.h"
 #include "stdbool.h"
 #include "stdint.h"
+#include "regle.h"
 
 int cumulPoints(int *score_now, int points_win) {
     //pointeur sur score_now pour modifier directement la valeur actuelle
@@ -47,8 +48,17 @@ int carteDetenues() {
 
 }
 
-int scoreCategories() {
-
+int scoreCategories(int *categorie, int nb_categories) {
+    int score = 0;
+    if  (1 <= nb_categories && nb_categories <= MAX_CATEGORIES) {
+        for (int i = 0; i < nb_categories; i++) {
+            score = score + categorie[i];
+        }
+    }
+    else{
+            printf("le nombre de categories ne peut pas etre egale a 0 ou negative !\n");
+        }
+    return score;
 }
 
 int mancheGagnees(int manche_win, bool manche_gagnees) {
