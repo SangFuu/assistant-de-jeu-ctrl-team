@@ -75,8 +75,6 @@ int mancheGagnees(int manche_win, bool manche_gagnees) {
         //si c'est le cas on ajoute + 1 au nombre de manche gagnée
         manche_win++;
     }
-    else {
-        //sinon on renvoie seulement le nombre de manche gagne initialement
-        return manche_win;
-    }
+    //enfin on renvoie le nombre de manche gagne
+    return manche_win;
 }
