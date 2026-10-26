@@ -43,9 +43,9 @@ int capitalJetons(int *capital, int var) {
     }
 }
 
-int carteDetenues() {
+//int carteDetenues() {
 
-}
+//}
 
 int scoreCategories(int *categorie, int nb_categories) {
     //en parametre on va prendre un tableau avec les categories definies
@@ -73,7 +73,7 @@ int mancheGagnees(int manche_win, bool manche_gagnees) {
     if (manche_gagnees == true) {
         //ensuite on verifie donc si la manche est gagné
         //si c'est le cas on ajoute + 1 au nombre de manche gagnée
-        return manche_win++;
+        manche_win++;
     }
     else {
         //sinon on renvoie seulement le nombre de manche gagne initialement
