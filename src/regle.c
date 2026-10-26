@@ -1,7 +1,6 @@
 #include "stdlib.h"
 #include "stdio.h"
 #include "stdbool.h"
-#include "stdint.h"
 #include "regle.h"
 
 int cumulPoints(int *score_now, int points_win) {

@@ -11,4 +11,5 @@ typedef enum {
     MANCHES_GAGNEES
 } TypeComptage;
 
+
 #endif
