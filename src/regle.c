@@ -49,15 +49,22 @@ int carteDetenues() {
 }
 
 int scoreCategories(int *categorie, int nb_categories) {
+    //en parametre on va prendre un tableau avec les categories definies
+    //avec nb_categories choisis par l'utilisateurs qui ne pourra pas depasser 4 car definit
+    //dans le regle.h
     int score = 0;
+    //on definit une variable score qui va donner le score final par categories
     if  (1 <= nb_categories && nb_categories <= MAX_CATEGORIES) {
+        //on parcours le tableau de categorie
         for (int i = 0; i < nb_categories; i++) {
+            //on additionne toutes les valeurs du tableau ensemble
             score = score + categorie[i];
         }
     }
     else{
             printf("le nombre de categories ne peut pas etre egale a 0 ou negative !\n");
         }
+    //on renvoie le score totale de toutes les categories
     return score;
 }
 
