@@ -17,6 +17,7 @@ void lancerAssistant() {
     printf("Regle choisi : %d\n",choix);
 }
 
+
 void initialiserPartie() {
 
 }
