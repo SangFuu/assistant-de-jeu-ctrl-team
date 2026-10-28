@@ -15,8 +15,10 @@ void initialiserPartie() {
 }
 
 TypeComptage choisirRegle() {
+    //on cree une variable choix qui va prendre le choix de l'utilisateur
     int choix;
 
+    //on lui affiche les choix possible
     printf("1. Cumul Points\n");
     printf("2. Cible Exacte\n");
     printf("3. Capital de Jetons\n");
@@ -24,9 +26,13 @@ TypeComptage choisirRegle() {
     printf("5. Score Categories\n");
     printf("6. Manches Gagnées\n");
 
+    //ensuite on lui demande de faire son choix et de mettre le choix de l'utilisateur
+    //a l'adresse de la case memoire de choix afin que choix prenne cette valeur
     printf("Choisissez votre regle ?\n");
     scanf("%d",&choix);
 
+    //enfin a l'aide d'un switch on va determiner quelle regle de comptage est choisi
+    //en fonction de notre type enumere placer dans regle.h
     switch (choix) {
         case 1:
             return CUMUL_POINTS;
@@ -41,6 +47,8 @@ TypeComptage choisirRegle() {
         case 6:
             return MANCHES_GAGNEES;
         default:
+            //on est partis sur le principe que par defaut un utilisateur entrant
+            //un nombre hors du cadre des regles se verra jouer avec CUMUL_POINTS
             printf("Regle non valide !\n");
             return CUMUL_POINTS;
     }
