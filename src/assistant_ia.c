@@ -11,10 +11,13 @@ void lancerAssistant() {
     printf("Bienvenue !\n");
     printf("L'assistant ia vient de se lancer !\n");
     printf("Afin de pouvoir jouer nous vous demanderont de choisir une regle .\n");
+    //lancement de l'assistant IA
 
     TypeComptage choix = choisirRegle();
+    //appel de la fonction choisirRegle pour connaitre la regle choisit de l'utilisateur
 
     printf("Regle choisi : %d\n",choix);
+    //affichage de la regle choisit a l'ecran
 }
 
 
