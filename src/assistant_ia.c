@@ -2,12 +2,19 @@
 #include "stdio.h"
 #include "stdbool.h"
 #include "regle.h"
+#include "assistant_ia.h"
 
 
 
 
 void lancerAssistant() {
+    printf("Bienvenue !\n");
+    printf("L'assistant ia vient de se lancer !\n");
+    printf("Afin de pouvoir jouer nous vous demanderont de choisir une regle .\n");
 
+    TypeComptage choix = choisirRegle();
+
+    printf("Regle choisi : %d\n",choix);
 }
 
 void initialiserPartie() {
