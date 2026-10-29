@@ -2,6 +2,7 @@
 #include "stdio.h"
 #include "stdbool.h"
 #include "regle.h"
+
 #include "assistant_ia.h"
 
 
@@ -84,8 +85,7 @@ void saisirPoints() {
 
 }
 
-void appliquerRegle() {
-
+void appliquerRegle(TypeComptage regle) {
 }
 
 bool verifierFinPartie() {
