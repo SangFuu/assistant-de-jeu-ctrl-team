@@ -22,7 +22,18 @@ void lancerAssistant() {
 
 
 void initialiserPartie() {
+    int nbr_j;
 
+    printf("Initialisation d'une partie !\n");
+    printf("Combien de joueurs vont joués ?\n");
+    scanf("%d",&nbr_j);
+
+    if (nbr_j <= 0) {
+        printf("Il faut au minimum un joueurs\n");
+    }
+    else {
+        printf("Il y a donc %d nombres de joueurs\n", nbr_j);
+    }
 }
 
 TypeComptage choisirRegle() {
