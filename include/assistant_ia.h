@@ -6,6 +6,8 @@
 
 void lancerAssistant();
 
+void initialiserPartie();
+
 TypeComptage choisirRegle();
 
 #endif
