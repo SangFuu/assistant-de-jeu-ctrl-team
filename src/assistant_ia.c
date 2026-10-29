@@ -22,6 +22,7 @@ void lancerAssistant() {
 
 
 void initialiserPartie() {
+    //nombres de joueurs
     int nbr_j;
 
     printf("Initialisation d'une partie !\n");
@@ -29,9 +30,11 @@ void initialiserPartie() {
     scanf("%d",&nbr_j);
 
     if (nbr_j <= 0) {
+        //on verifie que le nombre de joueurs est bien égal a au moins 1
         printf("Il faut au minimum un joueurs\n");
     }
     else {
+        //on affiche le nombre de joueurs initialisés
         printf("Il y a donc %d nombres de joueurs\n", nbr_j);
     }
 }
