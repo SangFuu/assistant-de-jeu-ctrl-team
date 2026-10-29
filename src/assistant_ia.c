@@ -15,6 +15,7 @@ void lancerAssistant() {
 
     TypeComptage choix = choisirRegle();
     //appel de la fonction choisirRegle pour connaitre la regle choisit de l'utilisateur
+    initialiserPartie();
 
     printf("Regle choisi : %d\n",choix);
     //affichage de la regle choisit a l'ecran
