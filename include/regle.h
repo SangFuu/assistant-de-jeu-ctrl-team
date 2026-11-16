@@ -3,14 +3,9 @@
 #define MAX_CATEGORIES 4
 #include <stdbool.h>
 
-typedef enum {
-    CUMUL_POINTS,
-    CIBLE_EXACTE,
-    CAPITAL_JETONS,
-    CARTES_DETENUES,
-    CATEGORIES,
-    MANCHES_GAGNEES
-} TypeComptage;
+typedef struct {
+    bool depassement;
+} RegleComptage;
 
 int cumulPoints(int *score_now, int points_win);
 
