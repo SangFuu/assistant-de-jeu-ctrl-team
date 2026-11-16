@@ -1,6 +1,6 @@
 #ifndef ASSISTANT_JEU_CTRL_TEAM_REGLE_H
 #define ASSISTANT_JEU_CTRL_TEAM_REGLE_H
-#define MAX_CATEGORIES 4
+#define MAX_CATEGORIES 7
 #include <stdbool.h>
 
 typedef enum { VICTOIRE_MAX, VICTOIRE_MIN } SensVictoire;
@@ -20,5 +20,17 @@ bool appliquerSaisie(const Regle *r, int score_actuel, int valeur, int *nouveau_
 
 bool estElimine(const Regle *r, int score);
 
+// renvoie true si les reglages ont un sens (utile pour le mode Personnalise)
+bool regleValide(const Regle *r);
 
-#endif
+// reglages d'exemple : ce sont juste des parametres par defaut
+extern const Regle REGLE_BLACKJACK;
+extern const Regle REGLE_BATAILLE;
+extern const Regle REGLE_UNO;
+extern const Regle REGLE_MILLE_BORNES;
+extern const Regle REGLE_DOMINO;
+extern const Regle REGLE_SEVEN_WONDERS;
+extern const Regle REGLE_DOBBLE;
+
+
+#endif

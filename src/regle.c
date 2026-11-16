@@ -37,3 +37,13 @@ bool regleValide(const Regle *r) {
     }
     return true;
 }
+
+// ordre des champs : cible, cible_exacte, sens, nb_manches,
+//                    score_depart, elimination_a_zero, nb_categories
+const Regle REGLE_BLACKJACK    = {21,   true,  VICTOIRE_MAX, 0, 0,  false, 1};
+const Regle REGLE_BATAILLE     = {0,    false, VICTOIRE_MAX, 0, 26, true,  1};
+const Regle REGLE_UNO          = {500,  false, VICTOIRE_MAX, 0, 0,  false, 1};
+const Regle REGLE_MILLE_BORNES = {1000, true,  VICTOIRE_MAX, 0, 0,  false, 1};
+const Regle REGLE_DOMINO       = {100,  false, VICTOIRE_MIN, 0, 0,  false, 1};
+const Regle REGLE_SEVEN_WONDERS= {0,    false, VICTOIRE_MAX, 3, 0,  false, 7};
+const Regle REGLE_DOBBLE       = {0,    false, VICTOIRE_MAX, 5, 0,  false, 1};
