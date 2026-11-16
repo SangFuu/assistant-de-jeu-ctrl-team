@@ -15,7 +15,10 @@ typedef struct {
     int  nb_categories;      // 1 = score simple
 } Regle;
 
-bool appliquerSaisie(const Regle *r, int score_actuel, int valeur, int *nouveau_score);;
+
+bool appliquerSaisie(const Regle *r, int score_actuel, int valeur, int *nouveau_score);
+
+bool estElimine(const Regle *r, int score);
 
 
-#endif
+#endif
