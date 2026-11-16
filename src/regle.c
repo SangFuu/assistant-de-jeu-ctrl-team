@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-#include <regle.h>
+#include "regle.h"
 
 
 
@@ -22,4 +22,18 @@ bool estElimine(const Regle *r, int score) {
     // un joueur est elimine seulement si la regle le prevoit
     // et que son score est tombe a 0 ou moins
     return r->elimination_a_zero && score <= 0;
+}
+
+bool regleValide(const Regle *r) {
+    if (r->cible < 0 || r->nb_manches < 0 || r->score_depart < 0) {
+        return false;
+    }
+    if (r->nb_categories < 1 || r->nb_categories > MAX_CATEGORIES) {
+        return false;
+    }
+    // une cible exacte sans cible n'a pas de sens
+    if (r->cible_exacte && r->cible == 0) {
+        return false;
+    }
+    return true;
 }
