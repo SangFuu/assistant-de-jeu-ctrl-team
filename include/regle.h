@@ -7,7 +7,7 @@ typedef enum { VICTOIRE_MAX, VICTOIRE_MIN } SensVictoire;
 
 typedef struct {
     int  cible;              // score à atteindre, 0 = pas de cible
-    bool cible_exacte;       // true = interdit de dépasser la cible
+    bool cible_exacte;       // true = interdit de depasser la cible
     SensVictoire sens;       // le plus haut ou le plus bas gagne
     int  nb_manches;         // 0 = pas de limite
     int  score_depart;       // ex. capital de jetons au début
@@ -15,17 +15,7 @@ typedef struct {
     int  nb_categories;      // 1 = score simple
 } Regle;
 
-int cumulPoints(int *score_now, int points_win);
-
-bool cibleExact(int *score_now, int points_win, const int cible);
-
-int capitalJetons(int *capital, int var);
-
-//int carteDetenues();
-
-int scoreCategories(int *categorie, int nb_categories);
-
-int mancheGagnees(int manche_win, bool manche_gagnees);
+bool appliquerSaisie(const Regle *r, int score_actuel, int valeur, int *nouveau_score);;
 
 
 #endif
