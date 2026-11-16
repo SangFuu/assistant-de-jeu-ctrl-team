@@ -31,6 +31,36 @@ typedef struct {
     int         nb_categories;     // nombre de categories de points (1 = score simple)
 } Regle;
 
+// ---------- reponses de l'utilisateur (mode Personnalise) ----------
+// L'utilisateur ne voit pas la Regle : l'assistant lui pose des questions simples
+// et range ses reponses ici, puis regleDepuisReponses les traduit en Regle.
+
+typedef enum {
+    SCORE_MONTE,     // le score augmente pendant la partie
+    SCORE_DESCEND    // le score diminue pendant la partie
+} DirectionScore;
+
+typedef struct {
+    int            score_depart;
+    DirectionScore direction;
+    bool           a_limite;               // y a-t-il une limite ?
+    int            limite;                 // sa valeur (ignoree si a_limite est false)
+    bool           limite_fin_partie;      // la partie se termine quand un joueur l'atteint
+    bool           limite_elimine;         // le joueur qui l'atteint est elimine
+    bool           limite_infranchissable; // on ne peut pas la depasser
+    bool           plus_haut_gagne;        // true : le plus haut gagne, false : le plus bas
+    int            nb_manches;             // 0 = pas de manches
+    int            nb_categories;          // 1 = score simple
+    bool           a_saisie_min;           // limite par saisie (facultatif)
+    int            saisie_min;
+    bool           a_saisie_max;
+    int            saisie_max;
+} Reponses;
+
+// traduit les reponses en Regle ; false si elles n'ont pas de sens
+// (dans ce cas *r n'est pas modifie)
+bool regleDepuisReponses(const Reponses *rep, Regle *r);
+
 // ajoute valeur au score en respectant la regle ; false si la saisie est refusee
 bool appliquerSaisie(const Regle *r, int score_actuel, int valeur, int *nouveau_score);
 

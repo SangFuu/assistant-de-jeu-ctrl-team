@@ -69,6 +69,69 @@ bool regleValide(const Regle *r) {
     return true;
 }
 
+bool regleDepuisReponses(const Reponses *rep, Regle *r) {
+    Regle res = {0};
+
+    res.score_depart = rep->score_depart;
+    res.plus_haut_gagne = rep->plus_haut_gagne;
+    res.nb_categories = rep->nb_categories;
+
+    if (rep->nb_manches < 0) {
+        return false;
+    }
+    if (rep->nb_manches > 0) {
+        res.nb_manches = (Borne){true, rep->nb_manches};
+    }
+
+    if (rep->a_saisie_min) {
+        res.saisie_min = (Borne){true, rep->saisie_min};
+    }
+    if (rep->a_saisie_max) {
+        res.saisie_max = (Borne){true, rep->saisie_max};
+    }
+
+    if (rep->a_limite) {
+        bool descend = (rep->direction == SCORE_DESCEND);
+
+        // la limite doit etre dans le sens ou le score evolue
+        if (descend && rep->limite >= rep->score_depart) {
+            return false;
+        }
+        if (!descend && rep->limite <= rep->score_depart) {
+            return false;
+        }
+        // la limite doit avoir au moins un effet
+        if (!rep->limite_fin_partie && !rep->limite_elimine && !rep->limite_infranchissable) {
+            return false;
+        }
+        // on elimine un joueur quand son score descend sous le seuil
+        if (rep->limite_elimine && !descend) {
+            return false;
+        }
+
+        if (rep->limite_fin_partie) {
+            res.cible = (Borne){true, rep->limite};
+        }
+        if (rep->limite_elimine) {
+            res.seuil_elimination = (Borne){true, rep->limite};
+        }
+        if (rep->limite_infranchissable) {
+            if (descend) {
+                res.score_min = (Borne){true, rep->limite};
+            } else {
+                res.score_max = (Borne){true, rep->limite};
+            }
+            res.si_depasse = DEPASSEMENT_REFUSE;
+        }
+    }
+
+    if (!regleValide(&res)) {
+        return false;
+    }
+    *r = res;
+    return true;
+}
+
 // reglages d'exemple : les champs non precises sont a 0, donc sans borne
 const Regle REGLE_BLACKJACK = {
     .score_max = {true, 21}, .si_depasse = DEPASSEMENT_REFUSE,
