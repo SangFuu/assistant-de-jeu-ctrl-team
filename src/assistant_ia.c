@@ -1,5 +1,11 @@
-#include <stdlib.h>
+#include <string.h>
 #include <stdio.h>
-#include <stdbool.h>
+
+#include <partie.h>
+#include <classement.h>
 #include <regle.h>
+#include <saisie.h>
+#include <assistant_ia.h>
+
+
 
