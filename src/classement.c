@@ -1,3 +1,5 @@
+#include <stdbool.h>
+
 #include <classement.h>
 
 static bool estDevant(const Partie *p, int a, int b) {
