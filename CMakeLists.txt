@@ -10,6 +10,8 @@ add_executable(assistant_jeu
         include/regle.h
         src/assistant_ia.c
         include/assistant_ia.h
+        include/classement.h
+        src/classement.c
 )
 
 target_include_directories(assistant_jeu PRIVATE include)
