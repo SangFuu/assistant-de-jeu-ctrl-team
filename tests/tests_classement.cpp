@@ -29,3 +29,20 @@ TEST(Classement, PlusBasGagne) {
     EXPECT_EQ(ordre[0], 0); EXPECT_EQ(ordre[1], 2); EXPECT_EQ(ordre[2], 1);
 }
 
+
+TEST(Classement, UnSeulJoueur) {
+    Partie p; int s[] = {42};
+    remplir(&p, s, 1, true);
+    int ordre[MAX_JOUEURS], rangs[MAX_JOUEURS];
+    classer(&p, ordre, rangs);
+    EXPECT_EQ(ordre[0], 0); EXPECT_EQ(rangs[0], 1);
+}
+
+TEST(Classement, EgaliteMemeRangEtSaut) {
+    Partie p; int s[] = {30, 20, 20, 10};
+    remplir(&p, s, 4, true);
+    int ordre[MAX_JOUEURS], rangs[MAX_JOUEURS];
+    classer(&p, ordre, rangs);
+    EXPECT_EQ(rangs[0], 1); EXPECT_EQ(rangs[1], 2);
+    EXPECT_EQ(rangs[2], 2); EXPECT_EQ(rangs[3], 4);
+}
