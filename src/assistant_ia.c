@@ -17,3 +17,8 @@ typedef enum {
     ETAT_QUITTER
 } Etat;
 
+
+static void lireNom(char *nom, int taille) {
+    if (fgets(nom, taille, stdin) == NULL) { nom[0] = '\0'; return; }
+    nom[strcspn(nom, "\n")] = '\0';
+}
