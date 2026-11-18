@@ -46,3 +46,13 @@ TEST(Classement, EgaliteMemeRangEtSaut) {
     EXPECT_EQ(rangs[0], 1); EXPECT_EQ(rangs[1], 2);
     EXPECT_EQ(rangs[2], 2); EXPECT_EQ(rangs[3], 4);
 }
+
+TEST(Classement, EliminePresentDansLeClassement) {
+    Partie p; int s[] = {0, 50, 20};
+    remplir(&p, s, 3, true);
+    p.joueurs[0].elimine = true;
+    int ordre[MAX_JOUEURS], rangs[MAX_JOUEURS];
+    classer(&p, ordre, rangs);
+    EXPECT_EQ(ordre[2], 0);   // l'éliminé est bien là, en dernier
+    EXPECT_EQ(rangs[2], 3);
+}
