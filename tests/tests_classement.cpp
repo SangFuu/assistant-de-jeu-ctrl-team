@@ -12,3 +12,11 @@ static void remplir(Partie *p, const int scores[], int nbr_jrs, bool plus_haut) 
 }
 
 
+TEST(Classement, PlusHautGagne) {
+    Partie p; int s[] = {10, 30, 20};
+    remplir(&p, s, 3, true);
+    int ordre[MAX_JOUEURS], rangs[MAX_JOUEURS];
+    classer(&p, ordre, rangs);
+    EXPECT_EQ(ordre[0], 1); EXPECT_EQ(ordre[1], 2); EXPECT_EQ(ordre[2], 0);
+    EXPECT_EQ(rangs[0], 1); EXPECT_EQ(rangs[1], 2); EXPECT_EQ(rangs[2], 3);
+}
