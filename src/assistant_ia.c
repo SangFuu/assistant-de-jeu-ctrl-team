@@ -107,3 +107,32 @@ static Etat etatAjoutJoueurs(Partie *p) {
     return ETAT_EN_JEU;
 }
 
+static Etat etatEnJeu(Partie *p, int *manche) {
+    printf("\n--- Manche %d ---\n", *manche);
+    jouerTour(p);
+
+    // Fin de partie vérifiée APRÈS le tour complet
+    (*manche)++;
+    if (partieTerminee(p) ||
+        (p->regle.nb_manches.active && *manche > p->regle.nb_manches.valeur))
+        return ETAT_FIN_PARTIE;
+
+    while (1) {
+        printf("\n1. Manche suivante\n2. Annuler la dernière saisie\n");
+        printf("3. Sauvegarder\n4. Classement\n5. Sauvegarder et revenir au menu\n");
+        switch (lireChoix("Votre choix : ", 1, 5)) {
+            case 1: return ETAT_EN_JEU;
+            case 2: menuAnnuler(p); break;
+            case 3: menuSauvegarder(p); break;
+            case 4: afficherClassement(p); break;
+            case 5: menuSauvegarder(p); return ETAT_MENU;
+        }
+    }
+}
+
+
+static Etat etatFinPartie(const Partie *p) {
+    printf("\n=== Fin de la partie ===\n");
+    afficherClassement(p);
+    return ETAT_MENU;
+}
