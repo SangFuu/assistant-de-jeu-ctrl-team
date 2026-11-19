@@ -51,3 +51,43 @@ static Etat etatMenu(Partie *p, int *manche) {
             return ETAT_QUITTER;
     }
 }
+
+
+static Etat etatChoixRegle(Partie *p) {
+    const char *noms[] = {"Blackjack", "Bataille", "Uno", "1000 bornes",
+                          "Domino", "7 Wonders", "Dobble"};
+    const Regle *regles[] = {&REGLE_BLACKJACK, &REGLE_BATAILLE, &REGLE_UNO,
+                             &REGLE_MILLE_BORNES, &REGLE_DOMINO,
+                             &REGLE_SEVEN_WONDERS, &REGLE_DOBBLE};
+
+    printf("\nChoix du jeu :\n");
+    for (int i = 0; i < 7; i++)
+        printf("%d. %s\n", i + 1, noms[i]);
+    printf("8. Personnalisé\n9. Retour au menu\n");
+
+    int choix = lireChoix("Votre jeu : ", 1, 9);
+    if (choix == 9)
+        return ETAT_MENU;
+
+    Regle r;
+    if (choix == 8) {
+        if (!questionnairePersonnalise(&r)) {
+            printf("Réglages invalides, aucune partie créée.\n");
+            return ETAT_CHOIX_REGLE;
+        }
+    } else {
+        r = *regles[choix - 1];
+        if (lireOuiNon("Modifier les réglages de ce jeu ?")) {
+            if (!questionnairePersonnalise(&r)) {
+                printf("Réglages invalides, aucune partie créée.\n");
+                return ETAT_CHOIX_REGLE;
+            }
+        }
+    }
+
+    if (!creerPartie(p, &r)) {
+        printf("Impossible de créer la partie.\n");
+        return ETAT_MENU;
+    }
+    return ETAT_AJOUT_JOUEURS;
+}
