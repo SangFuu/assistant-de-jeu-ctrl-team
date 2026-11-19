@@ -91,3 +91,19 @@ static Etat etatChoixRegle(Partie *p) {
     }
     return ETAT_AJOUT_JOUEURS;
 }
+
+static Etat etatAjoutJoueurs(Partie *p) {
+    int n = lireChoix("Nombre de joueurs : ", 2, MAX_JOUEURS);
+    char nom[TAILLE_NOM];
+    int i = 0;
+    while (i < n) {
+        printf("Nom du joueur %d : ", i + 1);
+        lireNom(nom, TAILLE_NOM);
+        if (nom[0] == '\0' || !ajouterJoueur(p, nom))
+            printf("Nom vide ou déjà pris, recommencez.\n");
+        else
+            i++;
+    }
+    return ETAT_EN_JEU;
+}
+
