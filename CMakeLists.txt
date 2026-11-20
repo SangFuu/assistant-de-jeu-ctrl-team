@@ -19,10 +19,12 @@ message(STATUS "ASSISTANT_BUILD_TESTS = ${ASSISTANT_BUILD_TESTS}")
 # utilisee par l'executable ET par les tests
 set(HEADERS
     "include/regle.h"
+    "include/historique.h"
 )
 
 set(SOURCES # attention pas de main.c !
     "src/regle.c"
+    "src/historique.c"
 )
 
 add_library(coeur STATIC ${SOURCES} ${HEADERS})
