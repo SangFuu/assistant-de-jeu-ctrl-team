@@ -18,3 +18,5 @@ bool ajouterJoueur(Partie *p, const char *nom);
 bool saisirPoints(Partie *p, int indice_joueur, int valeur);
 
 bool partieTerminee(const Partie *p);
+
+int indiceGagnant(const Partie *p);

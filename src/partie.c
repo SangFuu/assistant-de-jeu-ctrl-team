@@ -68,3 +68,23 @@ bool partieTerminee(const Partie *p) {
 
     return false;
 }
+
+int indiceGagnant(const Partie *p) {
+    int meilleur = -1;
+
+    for (int i = 0; i < p->nb_joueurs; i++) {
+        if (p->joueurs[i].elimine) {
+            continue;
+        }
+        if (meilleur == -1) {
+            meilleur = i;
+        } else if (p->regle.sens == VICTOIRE_MAX
+                   && p->joueurs[i].score > p->joueurs[meilleur].score) {
+            meilleur = i;
+        } else if (p->regle.sens == VICTOIRE_MIN
+                   && p->joueurs[i].score < p->joueurs[meilleur].score) {
+            meilleur = i;
+        }
+    }
+    return meilleur;
+}
