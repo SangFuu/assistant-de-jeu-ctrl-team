@@ -136,3 +136,24 @@ static Etat etatFinPartie(const Partie *p) {
     afficherClassement(p);
     return ETAT_MENU;
 }
+
+void lancerAssistant(void) {
+    printf("Je me présente, je suis votre assistant de jeu\n");
+    printf("Je vais tenir les scores de votre partie.\n");
+
+    Etat etat  = ETAT_MENU;
+    Partie p ;
+    int manche = 1;
+    while (etat != ETAT_QUITTER) {
+        switch (etat) {
+            case ETAT_MENU:          etat = etatMenu(&partie, &manche); break;
+            case ETAT_CHOIX_REGLE:   etat = etatChoixRegle(&partie); break;
+            case ETAT_AJOUT_JOUEURS: manche = 1;
+                                     etat = etatAjoutJoueurs(&partie); break;
+            case ETAT_EN_JEU:        etat = etatEnJeu(&partie, &manche); break;
+            case ETAT_FIN_PARTIE:    etat = etatFinPartie(&partie); break;
+            default:                 etat = ETAT_QUITTER; break;
+        }
+    }
+    printf("A tres vite, pour une nouvelle partie !\n");
+}
