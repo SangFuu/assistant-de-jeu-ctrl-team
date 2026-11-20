@@ -1,6 +1,8 @@
 #include <regle.h>
 #include <joueur.h>
 
+#include <historique.h>
+
 
 typedef struct {
     Regle      regle;
