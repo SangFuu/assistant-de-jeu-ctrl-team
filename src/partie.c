@@ -13,3 +13,7 @@ bool creerPartie(Partie *p, const Regle *r){
         return false;
     }
 }
+
+bool ajouterJoueur(Partie *p, const char *nom){
+    
+}

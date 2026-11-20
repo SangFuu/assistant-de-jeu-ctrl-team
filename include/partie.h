@@ -5,7 +5,7 @@
 
 
 typedef struct {
-    Regle      regle;
+    const Regle      regle;
     int        nb_joueurs;
     Historique historique;
     Joueur     joueurs[];
