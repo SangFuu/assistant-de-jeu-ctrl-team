@@ -1,80 +1,96 @@
-#include "stdlib.h"
-#include "stdio.h"
-#include "stdbool.h"
-#include "regle.h"
+#include <stdbool.h>
+#include <regle.h>
 
-int cumulPoints(int *score_now, int points_win) {
-    //pointeur sur score_now pour modifier directement la valeur actuelle
-    //pas besoins de cree une variable new_score
-    *score_now = *score_now + points_win;
-    //on modifie ensuite le score actuel
-    //puis on retourne sa nouvelle valeur
-    return *score_now;
-}
-
-bool cibleExact(int *score_now, int points_win, const int cible) {
-    // ici pointeur sur score_now car on va modifie le score et on fait une verification
-    if (*score_now +points_win > cible) {
-        //si le score est superieur a la cible visé ça retourne false
-        //et on reste au score actuel
+bool appliquerSaisie(const Regle *r, int score_actuel, int valeur, int *nouveau_score) {
+    // la valeur saisie doit etre dans les bornes de saisie
+    if (r->saisie_min.active && valeur < r->saisie_min.valeur) {
         return false;
     }
-    else{
-        //sinon on retourne true et on modifie le score
-        *score_now += points_win;
-        return true;
+    if (r->saisie_max.active && valeur > r->saisie_max.valeur) {
+        return false;
     }
-}
 
-int capitalJetons(int *capital, int var) {
-    //pour savoir le capital de jetons d'un joueur il faut son capital actuel sous forme de pointeur
-    //car on veut pouvoir le modifie en fonction de la variation donc le deuxieme parametre var
-    *capital = *capital + var;
-    //on modifie alors le capital actuel en fonction de si la variation est positive ou negative
-    if (*capital <= 0) {
-        //enfin on verifie si le capital est egale ou inferieur a 0 car un joueur avec un tel capital est eliminé
-        //on gerera ça dans le fichier assistant_ia.c
-        return *capital;
-        //on retourne son nv capital
-    }
-    else {
-        //meme cas si le capital est superieur car positif
-        return *capital;
-    }
-}
+    int candidat = score_actuel + valeur;
 
-//int carteDetenues() {
-
-//}
-
-int scoreCategories(int *categorie, int nb_categories) {
-    //en parametre on va prendre un tableau avec les categories definies
-    //avec nb_categories choisis par l'utilisateurs qui ne pourra pas depasser 4 car definit
-    //dans le regle.h
-    int score = 0;
-    //on definit une variable score qui va donner le score final par categories
-    if  (1 <= nb_categories && nb_categories <= MAX_CATEGORIES) {
-        //on parcours le tableau de categorie
-        for (int i = 0; i < nb_categories; i++) {
-            //on additionne toutes les valeurs du tableau ensemble
-            score = score + categorie[i];
+    // plafond
+    if (r->score_max.active && candidat > r->score_max.valeur) {
+        if (r->si_depasse == DEPASSEMENT_REFUSE) {
+            return false;
+        }
+        if (r->si_depasse == DEPASSEMENT_PLAFONNE) {
+            candidat = r->score_max.valeur;
         }
     }
-    else{
-            printf("le nombre de categories ne peut pas etre egale a 0 ou negative !\n");
+
+    // plancher
+    if (r->score_min.active && candidat < r->score_min.valeur) {
+        if (r->si_depasse == DEPASSEMENT_REFUSE) {
+            return false;
         }
-    //on renvoie le score totale de toutes les categories
-    return score;
+        if (r->si_depasse == DEPASSEMENT_PLAFONNE) {
+            candidat = r->score_min.valeur;
+        }
+    }
+
+    *nouveau_score = candidat;
+    return true;
 }
 
-int mancheGagnees(int manche_win, bool manche_gagnees) {
-    //on prends en parametre le nombre de manche gagnees enfin on verifie si la manche jouee
-    //actuellement  est gagnee
-    if (manche_gagnees == true) {
-        //ensuite on verifie donc si la manche est gagné
-        //si c'est le cas on ajoute + 1 au nombre de manche gagnée
-        manche_win++;
-    }
-    //enfin on renvoie le nombre de manche gagne
-    return manche_win;
+bool estElimine(const Regle *r, int score) {
+    return r->seuil_elimination.active && score <= r->seuil_elimination.valeur;
 }
+
+bool cibleAtteinte(const Regle *r, int score) {
+    if (!r->cible.active) {
+        return false;
+    }
+    // si la cible est au dessus du score de depart on monte vers elle, sinon on descend
+    if (r->cible.valeur >= r->score_depart) {
+        return score >= r->cible.valeur;
+    }
+    return score <= r->cible.valeur;
+}
+
+bool regleValide(const Regle *r) {
+    if (r->nb_categories < 1) {
+        return false;
+    }
+    if (r->nb_manches.active && r->nb_manches.valeur < 1) {
+        return false;
+    }
+    if (r->saisie_min.active && r->saisie_max.active
+            && r->saisie_min.valeur > r->saisie_max.valeur) {
+        return false;
+    }
+    if (r->score_min.active && r->score_max.active
+            && r->score_min.valeur > r->score_max.valeur) {
+        return false;
+    }
+    return true;
+}
+
+// reglages d'exemple : les champs non precises sont a 0, donc sans borne
+const Regle REGLE_BLACKJACK = {
+    .score_max = {true, 21}, .si_depasse = DEPASSEMENT_REFUSE,
+    .cible = {true, 21}, .plus_haut_gagne = true, .nb_categories = 1
+};
+const Regle REGLE_BATAILLE = {
+    .score_depart = 26, .seuil_elimination = {true, 0},
+    .plus_haut_gagne = true, .nb_categories = 1
+};
+const Regle REGLE_UNO = {
+    .cible = {true, 500}, .plus_haut_gagne = true, .nb_categories = 1
+};
+const Regle REGLE_MILLE_BORNES = {
+    .score_max = {true, 1000}, .si_depasse = DEPASSEMENT_REFUSE,
+    .cible = {true, 1000}, .plus_haut_gagne = true, .nb_categories = 1
+};
+const Regle REGLE_DOMINO = {
+    .cible = {true, 100}, .plus_haut_gagne = false, .nb_categories = 1
+};
+const Regle REGLE_SEVEN_WONDERS = {
+    .nb_manches = {true, 3}, .plus_haut_gagne = true, .nb_categories = 7
+};
+const Regle REGLE_DOBBLE = {
+    .nb_manches = {true, 5}, .plus_haut_gagne = true, .nb_categories = 1
+};
