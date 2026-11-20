@@ -46,3 +46,25 @@ bool saisirPoints(Partie *p, int indice_joueur, int valeur) {
     return true;
 }
 
+bool partieTerminee(const Partie *p) {
+    int actifs = 0;
+
+    for (int i = 0; i < p->nb_joueurs; i++) {
+        const Joueur *j = &p->joueurs[i];
+        if (j->elimine) {
+            continue;
+        }
+        actifs++;
+
+        if (p->regle.cible > 0 && j->score >= p->regle.cible) {
+            return true;
+        }
+    }
+
+
+    if (p->regle.elimination_a_zero && actifs <= 1) {
+        return true;
+    }
+
+    return false;
+}
