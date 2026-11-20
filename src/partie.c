@@ -6,5 +6,10 @@
 #include <regle.h>
 
 bool creerPartie(Partie *p, const Regle *r){
-    
+    if(regleValide){
+        p->regle = r;
+        return true;
+    }else{
+        return false;
+    }
 }

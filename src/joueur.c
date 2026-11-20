@@ -10,4 +10,5 @@ void initialiserJoueur(Joueur *j, const char *nom, int score_depart){
 
     strncpy(j->nom, nom, taille - 1);
     j->nom[taille - 1] = '\0';
+    j->score = score_depart;
 }
