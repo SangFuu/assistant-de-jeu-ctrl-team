@@ -16,3 +16,5 @@ bool creerPartie(Partie *p, const Regle *r);
 bool ajouterJoueur(Partie *p, const char *nom);
 
 bool partieTerminee(const Partie *p);
+
+bool annulerDerniereSaisie(Partie *p);
