@@ -21,3 +21,9 @@ target_link_libraries(test_regle PRIVATE ctrl::coeur GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(test_regle)
+
+add_executable(test_saisie "test_saisie.cpp")
+target_link_libraries(test_saisie PRIVATE ctrl::coeur GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(test_saisie)
