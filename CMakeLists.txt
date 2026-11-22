@@ -20,11 +20,15 @@ message(STATUS "ASSISTANT_BUILD_TESTS = ${ASSISTANT_BUILD_TESTS}")
 set(HEADERS
     "include/regle.h"
     "include/saisie.h"
+    "include/personnalise.h"
+
 )
 
 set(SOURCES # attention pas de main.c !
     "src/regle.c"
     "src/saisie.c"
+    "src/personnalise.c"
+
 )
 
 add_library(coeur STATIC ${SOURCES} ${HEADERS})
