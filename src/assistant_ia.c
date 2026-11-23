@@ -11,6 +11,7 @@
 #include <historique.h>
 #include <stockage.h>
 #include <saisie.h>
+#include <personnalise.h>
 #include <assistant_ia.h>
 
 
