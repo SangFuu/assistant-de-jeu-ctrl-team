@@ -1,7 +1,7 @@
 #include <stdbool.h>
 
 #include <classement.h>
-
+#include <partie.h>
 
 static bool estDevant(const Partie *p, int a, int b) {
     if (p->regle.plus_haut_gagne) {
@@ -19,6 +19,7 @@ void classer(const Partie *p, int ordre[], int rangs[]) {
         ordre[i] = i;
     }
 
+    //tri par insertion
     for (int i = 1; i < nb_jr; i++) {
         int cle = ordre[i];
         int j = i-1;
@@ -28,7 +29,7 @@ void classer(const Partie *p, int ordre[], int rangs[]) {
         }
         ordre[j+1] = cle;
     }
-    //Gestion de l'egalite
+    //gestion de l'egalite
     for (int i = 0; i < nb_jr; i++) {
         if (i > 0 && p->joueurs[ordre[i]].score == p->joueurs[ordre[i-1]].score) {
             rangs[i] = rangs[i-1];
