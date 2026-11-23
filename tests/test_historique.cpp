@@ -87,9 +87,9 @@ TEST(Historique, PilePleineRefuseLaSaisieSuivante)
     EXPECT_FALSE(ajouterSaisie(&h, a));
     EXPECT_EQ(h.nb, MAX_SAISIES);
 }
-
-// ---------- l'annulation sur une vraie Partie ----------
 /*
+// ---------- l'annulation sur une vraie Partie ----------
+
 TEST(Annulation, LeScoreRevientALAncienScore)
 {
     Partie p;
@@ -160,5 +160,4 @@ TEST(Annulation, ScorePlafonneEstRestaureEtPasSoustrait)
 
     ASSERT_TRUE(annulerDerniereSaisie(&p));
     EXPECT_EQ(p.joueurs[0].score, 95);       // et pas 100 - 20 = 80
-}
-EOF */
+}*/

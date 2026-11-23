@@ -79,10 +79,10 @@ int indiceGagnant(const Partie *p) {
         if (meilleur == -1) {
             meilleur = i;
         } else if (p->regle.sens == VICTOIRE_MAX
-                   && p->joueurs[i].score > p->joueurs[meilleur].score) {
+                && p->joueurs[i].score > p->joueurs[meilleur].score) {
             meilleur = i;
         } else if (p->regle.sens == VICTOIRE_MIN
-                   && p->joueurs[i].score < p->joueurs[meilleur].score) {
+                && p->joueurs[i].score < p->joueurs[meilleur].score) {
             meilleur = i;
         }
     }
