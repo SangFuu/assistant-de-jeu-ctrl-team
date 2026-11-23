@@ -15,26 +15,33 @@ option(ASSISTANT_BUILD_TESTS "Compiler les tests unitaires" ON)
 message(STATUS "PARAMETRAGE DE L'ASSISTANT DE JEU")
 message(STATUS "ASSISTANT_BUILD_TESTS = ${ASSISTANT_BUILD_TESTS}")
 
+find_package(SQLite3 REQUIRED)
+
 # le coeur du projet (sans printf ni scanf) dans une bibliotheque statique,
 # utilisee par l'executable ET par les tests
 set(HEADERS
         "include/regle.h"
         "include/classement.h"
+        "include/historique.h"
+        "include/stockage.h"
 )
 
 set(SOURCES # attention pas de main.c !
-    "src/regle.c"
-    "src/classement.c"
+        "src/regle.c"
+        "src/classement.c"
+        "src/historique.c"
+        "src/stockage.c"
 )
 
 add_library(coeur STATIC ${SOURCES} ${HEADERS})
 target_include_directories(coeur PUBLIC "include")
+target_link_libraries(coeur PUBLIC SQLite::SQLite3)
 add_library(ctrl::coeur ALIAS coeur)
 
 # le programme principal
 add_executable(assistant_jeu
-    "src/main.c"
-    "src/assistant_ia.c"
+        "src/main.c"
+        "src/assistant_ia.c"
 )
 target_link_libraries(assistant_jeu PRIVATE ctrl::coeur)
 

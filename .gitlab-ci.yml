@@ -11,7 +11,7 @@ default:
 build:
   stage: build
   before_script:
-    - apt-get update -qq && apt-get install -y -qq cmake
+    - apt-get update -qq && apt-get install -y -qq cmake libsqlite3-dev
   script:
     - cmake -S . -B build
     - cmake --build build
@@ -24,7 +24,7 @@ test:
   stage: test
   needs: [build]
   before_script:
-    - apt-get update -qq && apt-get install -y -qq cmake   # fournit ctest
+    - apt-get update -qq && apt-get install -y -qq cmake libsqlite3-dev  # fournit ctest
   script:
     - ctest --test-dir build --output-on-failure --output-junit test-results.xml
   artifacts:

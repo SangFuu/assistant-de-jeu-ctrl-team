@@ -27,3 +27,12 @@ gtest_discover_tests(test_regle)
 add_executable(test_classement "test_classement.cpp")
 target_link_libraries(test_classement PRIVATE ctrl::coeur GTest::gtest_main)
 gtest_discover_tests(test_classement)
+
+# tests de l'historique et du stockage (Khaled)
+add_executable(test_historique "test_historique.cpp")
+target_link_libraries(test_historique PRIVATE ctrl::coeur GTest::gtest_main)
+gtest_discover_tests(test_historique)
+
+add_executable(test_stockage "test_stockage.cpp")
+target_link_libraries(test_stockage PRIVATE ctrl::coeur GTest::gtest_main)
+gtest_discover_tests(test_stockage)
