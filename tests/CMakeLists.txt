@@ -25,8 +25,11 @@ target_link_libraries(test_historique PRIVATE ctrl::coeur GTest::gtest_main)
 add_executable(test_stockage "test_stockage.cpp")
 target_link_libraries(test_stockage PRIVATE ctrl::coeur GTest::gtest_main)
 
+add_executable(test_saisie "test_saisie.cpp")
+target_link_libraries(test_saisie PRIVATE ctrl::interface GTest::gtest_main)
+
 include(GoogleTest)
 gtest_discover_tests(test_regle)
-
 gtest_discover_tests(test_historique)
 gtest_discover_tests(test_stockage)
+gtest_discover_tests(test_saisie)
