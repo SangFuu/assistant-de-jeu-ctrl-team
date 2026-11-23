@@ -17,7 +17,7 @@ typedef struct{
     int nb;
 }Historique;
 
-void intialiserHistorique(Historique *h);
+void initialiserHistorique(Historique *h);
 bool ajouterSaisie(Historique *h, Saisie S);
 bool derniereSaisie(const Historique *h, Saisie *s);
 bool retirerDerniereSaisie(Historique *h);

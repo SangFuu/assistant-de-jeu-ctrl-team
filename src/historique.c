@@ -1,7 +1,7 @@
 #include <historique.h>
 #include <stddef.h>
 
-void intialiserHistorique(Historique *h){
+void initialiserHistorique(Historique *h){
     if (h == NULL){
         return;
     }
