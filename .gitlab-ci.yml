@@ -1,0 +1,36 @@
+# Pipeline : construit le projet avec CMake puis lance les tests (GoogleTest).
+# A adapter si le depot de Hakim propose une image avec cmake deja installe.
+
+stages:
+  - build
+  - test
+
+default:
+  image: gcc:13   # gcc + g++ + git (git sert a FetchContent) ; cmake est installe ci-dessous
+
+build:
+  stage: build
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq cmake
+  script:
+    - cmake -S . -B build
+    - cmake --build build
+  artifacts:
+    paths:
+      - build/
+    expire_in: 1 hour
+
+test:
+  stage: test
+  needs: [build]
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq cmake   # fournit ctest
+  script:
+    - ctest --test-dir build --output-on-failure --output-junit test-results.xml
+  artifacts:
+    when: always
+    paths:
+      - build/test-results.xml
+    reports:
+      junit: build/test-results.xml
+    expire_in: 1 week
