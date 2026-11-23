@@ -18,7 +18,7 @@ bool creerPartie(Partie *p, const Regle *r) {
 bool ajouterJoueur(Partie *p, const char *nom) {
     for (int i = 0; i < p->nb_joueurs; i++) {
         if (p->joueurs[i].nom == NULL) {
-            p->joueurs[i] = initialiserJoueur(&p->joueurs[i], nom, p->regle.score_depart);
+            initialiserJoueur(&p->joueurs[i], nom, p->regle.score_depart);
             return true;
         }
     }
