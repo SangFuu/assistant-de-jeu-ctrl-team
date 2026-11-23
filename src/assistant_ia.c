@@ -146,12 +146,12 @@ void lancerAssistant(void) {
     int manche = 1;
     while (etat != ETAT_QUITTER) {
         switch (etat) {
-            case ETAT_MENU:          etat = etatMenu(&partie, &manche); break;
-            case ETAT_CHOIX_REGLE:   etat = etatChoixRegle(&partie); break;
+            case ETAT_MENU:          etat = etatMenu(&p, &manche); break;
+            case ETAT_CHOIX_REGLE:   etat = etatChoixRegle(&p); break;
             case ETAT_AJOUT_JOUEURS: manche = 1;
-                                     etat = etatAjoutJoueurs(&partie); break;
-            case ETAT_EN_JEU:        etat = etatEnJeu(&partie, &manche); break;
-            case ETAT_FIN_PARTIE:    etat = etatFinPartie(&partie); break;
+                                     etat = etatAjoutJoueurs(&p); break;
+            case ETAT_EN_JEU:        etat = etatEnJeu(&p, &manche); break;
+            case ETAT_FIN_PARTIE:    etat = etatFinPartie(&p); break;
             default:                 etat = ETAT_QUITTER; break;
         }
     }
