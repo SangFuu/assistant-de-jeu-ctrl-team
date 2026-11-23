@@ -32,6 +32,10 @@ Options :
 
 GoogleTest (v1.14.0) est utilisé s'il est installé, sinon il est téléchargé automatiquement avec `FetchContent` (connexion internet nécessaire la première fois).
 
+## Pipeline GitLab
+
+A chaque push, le fichier `.gitlab-ci.yml` lance un pipeline : le job `build` compile le projet avec CMake, puis le job `test` lance `ctest`. Le rapport de tests s'affiche dans l'onglet Tests du pipeline.
+
 ## Travail en équipe
 
 - Une branche `feature/...` par fonctionnalité, partie de `dev`.
