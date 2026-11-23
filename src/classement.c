@@ -1,7 +1,6 @@
 #include <stdbool.h>
 
 #include <classement.h>
-#include <partie.h>
 
 static bool estDevant(const Partie *p, int a, int b) {
     if (p->regle.plus_haut_gagne) {
