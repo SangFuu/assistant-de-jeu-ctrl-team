@@ -2,6 +2,7 @@
 
 #include <classement.h>
 
+
 static bool estDevant(const Partie *p, int a, int b) {
     if (p->regle.plus_haut_gagne) {
         return p->joueurs[a].score > p->joueurs[b].score;
