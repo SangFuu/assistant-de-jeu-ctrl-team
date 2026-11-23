@@ -155,5 +155,5 @@ void lancerAssistant(void) {
             default:                 etat = ETAT_QUITTER; break;
         }
     }
-    printf("A tres vite, pour une nouvelle partie !\n");
+    printf("A tres vite, pour une nouvelle partie !");
 }
