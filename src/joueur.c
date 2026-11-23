@@ -3,12 +3,9 @@
 #include <string.h>
 
 void initialiserJoueur(Joueur *j, const char *nom, int score_depart){
-    int taille = TAILLE_NOM;
-    if (strlen(nom) >= taille){
-        printf("Attention : Le nom est trop long et sera tronqué.\n");
-    }
+    int taille = TAILLE_NOM - 1;
 
-    strncpy(j->nom, nom, taille - 1);
-    j->nom[taille - 1] = '\0';
+    strncpy(j->nom, nom, taille);
+    j->nom[taille] = '\0';
     j->score = score_depart;
 }
