@@ -19,5 +19,14 @@ endif()
 add_executable(test_regle "test_regle.cpp")
 target_link_libraries(test_regle PRIVATE ctrl::coeur GTest::gtest_main)
 
+add_executable(test_historique "test_historique.cpp")
+target_link_libraries(test_historique PRIVATE ctrl::coeur GTest::gtest_main)
+
+add_executable(test_stockage "test_stockage.cpp")
+target_link_libraries(test_stockage PRIVATE ctrl::coeur GTest::gtest_main)
+
 include(GoogleTest)
 gtest_discover_tests(test_regle)
+
+gtest_discover_tests(test_historique)
+gtest_discover_tests(test_stockage)
