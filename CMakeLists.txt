@@ -23,22 +23,30 @@ set(HEADERS
     "include/regle.h"
     "include/historique.h"
     "include/stockage.h"
-    "include/saisie.h"
-    "include/personnalise.h"
 )
 
 set(SOURCES # attention pas de main.c !
     "src/regle.c"
     "src/historique.c"
     "src/stockage.c"
-    "src/saisie.c"
-    "src/personnalise.c"
 )
 
 add_library(coeur STATIC ${SOURCES} ${HEADERS})
 target_include_directories(coeur PUBLIC "include")
 target_link_libraries(coeur PUBLIC SQLite::SQLite3)
 add_library(ctrl::coeur ALIAS coeur)
+
+# l'interface avec l'utilisateur (printf, scanf) : saisie et mode personnalise
+# elle est separee du coeur, qui reste sans entree/sortie
+add_library(interface STATIC
+    "src/saisie.c"
+    "src/personnalise.c"
+    "include/saisie.h"
+    "include/personnalise.h"
+)
+target_include_directories(interface PUBLIC "include")
+target_link_libraries(interface PUBLIC ctrl::coeur)
+add_library(ctrl::interface ALIAS interface)
 
 # le programme principal
 add_executable(assistant_jeu
