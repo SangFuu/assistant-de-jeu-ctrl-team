@@ -36,3 +36,8 @@ gtest_discover_tests(test_historique)
 add_executable(test_stockage "test_stockage.cpp")
 target_link_libraries(test_stockage PRIVATE ctrl::coeur GTest::gtest_main)
 gtest_discover_tests(test_stockage)
+
+# tests de la saisie (Adnane)
+add_executable(test_saisie "test_saisie.cpp")
+target_link_libraries(test_saisie PRIVATE ctrl::interface GTest::gtest_main)
+gtest_discover_tests(test_saisie)
