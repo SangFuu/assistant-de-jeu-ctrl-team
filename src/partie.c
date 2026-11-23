@@ -48,21 +48,27 @@ bool saisirPoints(Partie *p, int indice_joueur, int valeur) {
 }
 
 bool partieTerminee(const Partie *p) {
-    int actifs = 0;
+    if (p == NULL) {
+        return true;
+    }
+
+    int joueurs_actifs = 0;
 
     for (int i = 0; i < p->nb_joueurs; i++) {
         const Joueur *j = &p->joueurs[i];
+
         if (j->elimine) {
             continue;
         }
-        actifs++;
 
-        if (p->regle.cible > 0 && j->score >= p->regle.cible) {
+        joueurs_actifs++;
+
+        if (p->regle.cible.active && j->score >= p->regle.cible.valeur) {
             return true;
         }
     }
 
-    if (p->regle.elimination_a_zero && actifs <= 1) {
+    if (p->regle.seuil_elimination.active && joueurs_actifs <= 1) {
         return true;
     }
 
@@ -78,10 +84,10 @@ int indiceGagnant(const Partie *p) {
         }
         if (meilleur == -1) {
             meilleur = i;
-        } else if (p->regle.sens == VICTOIRE_MAX
+        } else if (p->regle.plus_haut_gagne
                 && p->joueurs[i].score > p->joueurs[meilleur].score) {
             meilleur = i;
-        } else if (p->regle.sens == VICTOIRE_MIN
+        } else if (!p->regle.plus_haut_gagne
                 && p->joueurs[i].score < p->joueurs[meilleur].score) {
             meilleur = i;
         }
