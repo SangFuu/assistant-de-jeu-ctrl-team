@@ -108,7 +108,7 @@ static Etat etatAjoutJoueurs(Partie *p) {
 }
 
 static Etat etatEnJeu(Partie *p, int *manche) {
-    printf("\n--- Manche %d ---\n", *manche);
+    printf("\n- Manche %d -\n", *manche);
     jouerTour(p);
 
     // Fin de partie vérifiée APRÈS le tour complet
@@ -132,7 +132,7 @@ static Etat etatEnJeu(Partie *p, int *manche) {
 
 
 static Etat etatFinPartie(const Partie *p) {
-    printf("\n=== Fin de la partie ===\n");
+    printf("\n Fin de la partie !\n");
     afficherClassement(p);
     return ETAT_MENU;
 }
