@@ -4,9 +4,9 @@ if(NOT GTest_FOUND)
     message(STATUS "Google Test non trouve, telechargement...")
     include(FetchContent)
     FetchContent_Declare(
-        googletest
-        GIT_REPOSITORY https://github.com/google/googletest.git
-        GIT_TAG v1.14.0
+            googletest
+            GIT_REPOSITORY https://github.com/google/googletest.git
+            GIT_TAG v1.14.0
     )
     # Force le meme runtime CRT que le projet sous MSVC
     set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
@@ -16,8 +16,14 @@ else()
     message(STATUS "Google Test trouve")
 endif()
 
+include(GoogleTest)
+
+# tests de la regle (Adnane)
 add_executable(test_regle "test_regle.cpp")
 target_link_libraries(test_regle PRIVATE ctrl::coeur GTest::gtest_main)
-
-include(GoogleTest)
 gtest_discover_tests(test_regle)
+
+# tests du classement (Marwane)
+add_executable(test_classement "test_classement.cpp")
+target_link_libraries(test_classement PRIVATE ctrl::coeur GTest::gtest_main)
+gtest_discover_tests(test_classement)
