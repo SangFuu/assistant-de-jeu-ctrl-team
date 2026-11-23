@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stddef.h>
 #include <string.h>
 #include <stdbool.h>
 
@@ -14,14 +15,14 @@ bool creerPartie(Partie *p, const Regle *r) {
     return true;
 }
 
-bool ajouterJoueur(Partie *p, const char *nom){
-    for(int i = 0; i < p->nb_joueurs; i++){
-        if(p->joueurs[i].nom == NULL){
+bool ajouterJoueur(Partie *p, const char *nom) {
+    for (int i = 0; i < p->nb_joueurs; i++) {
+        if (p->joueurs[i].nom == NULL) {
             p->joueurs[i] = initialiserJoueur(&p->joueurs[i], nom, p->regle.score_depart);
             return true;
         }
     }
-    return false; //Le cas ou tous les joueurs ont deja été créé
+    return false; // Le cas ou tous les joueurs ont deja été créé
 }
 
 bool saisirPoints(Partie *p, int indice_joueur, int valeur) {
@@ -61,7 +62,6 @@ bool partieTerminee(const Partie *p) {
         }
     }
 
-
     if (p->regle.elimination_a_zero && actifs <= 1) {
         return true;
     }
@@ -79,12 +79,33 @@ int indiceGagnant(const Partie *p) {
         if (meilleur == -1) {
             meilleur = i;
         } else if (p->regle.sens == VICTOIRE_MAX
-                   && p->joueurs[i].score > p->joueurs[meilleur].score) {
+                && p->joueurs[i].score > p->joueurs[meilleur].score) {
             meilleur = i;
         } else if (p->regle.sens == VICTOIRE_MIN
-                   && p->joueurs[i].score < p->joueurs[meilleur].score) {
+                && p->joueurs[i].score < p->joueurs[meilleur].score) {
             meilleur = i;
         }
     }
     return meilleur;
+}
+
+bool annulerDerniereSaisie(Partie *p) {
+    Saisie derniere;
+
+    if (p == NULL) {
+        return false;
+    }
+
+    if (!derniereSaisie(&p->historique, &derniere)) {
+        return false;
+    }
+
+    if (derniere.indice_joueur < 0 || derniere.indice_joueur >= p->nb_joueurs) {
+        return false;
+    }
+
+    p->joueurs[derniere.indice_joueur].score = derniere.ancien_score;
+    p->joueurs[derniere.indice_joueur].elimine = derniere.ancien_elimine;
+
+    return retirerDerniereSaisie(&p->historique);
 }
