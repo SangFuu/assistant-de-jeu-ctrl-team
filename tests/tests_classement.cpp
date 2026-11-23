@@ -18,8 +18,12 @@ TEST(Classement, PlusHautGagne) {
     remplir(&p, s, 3, true);
     int ordre[MAX_JOUEURS], rangs[MAX_JOUEURS];
     classer(&p, ordre, rangs);
-    EXPECT_EQ(ordre[0], 1); EXPECT_EQ(ordre[1], 2); EXPECT_EQ(ordre[2], 0);
-    EXPECT_EQ(rangs[0], 1); EXPECT_EQ(rangs[1], 2); EXPECT_EQ(rangs[2], 3);
+    EXPECT_EQ(ordre[0], 1);
+    EXPECT_EQ(ordre[1], 2);
+    EXPECT_EQ(ordre[2], 0);
+    EXPECT_EQ(rangs[0], 1);
+    EXPECT_EQ(rangs[1], 2);
+    EXPECT_EQ(rangs[2], 3);
 }
 
 TEST(Classement, PlusBasGagne) {
