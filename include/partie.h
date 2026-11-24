@@ -11,7 +11,7 @@
 typedef struct {
     Regle regle;
     int         nb_joueurs;
-    Historique  *historique;
+    Historique  historique;
     Joueur      joueurs[MAX_JOUEURS];
 } Partie;
 

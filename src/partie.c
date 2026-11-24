@@ -8,13 +8,14 @@
 #include <regle.h>
 
 bool creerPartie(Partie *p, const Regle *r) {
-    if (!regleValide(r)) {
+    if (p == NULL || r == NULL || !regleValide(r)) {
         return false;
     }
+
     p->regle = *r;
     p->nb_joueurs = 0;
-    Historique *h;
-    initialiserHistorique(h);
+    initialiserHistorique(&p->historique);
+
     return true;
 }
 
@@ -55,7 +56,7 @@ bool saisirPoints(Partie *p, int indice_joueur, int valeur) {
     s.indice_joueur = indice_joueur;
     s.valeur = valeur;
 
-    ajouterSaisie(p->historique, s);
+    ajouterSaisie(&p->historique, s);
 
     return true;
 }
