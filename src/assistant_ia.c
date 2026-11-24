@@ -118,7 +118,7 @@ static Etat etatEnJeu(Partie *p, int *manche) {
     printf("\n- Manche %d -\n", *manche);
     jouerTour(p);
 
-    // Fin de partie vérifiée APRÈS le tour complet
+    // on verifie la fin de partie apres le tour
     (*manche)++;
     if (partieTerminee(p) ||
         (p->regle.nb_manches.active && *manche > p->regle.nb_manches.valeur))
