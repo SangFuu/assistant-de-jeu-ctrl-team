@@ -29,6 +29,8 @@ set(HEADERS
 set(SOURCES # attention pas de main.c !
         "src/regle.c"
         "src/classement.c"
+        "src/joueur.c"
+        "src/partie.c"
         "src/historique.c"
         "src/stockage.c"
 )
