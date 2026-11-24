@@ -122,7 +122,7 @@ void jouerTour (Partie *p){
     for (int i = 0; i < taille; i++){
         printf("C'est à %s d'entrer son score:\n", p->joueurs[i].nom);
         scanf("%d", &rep);
-        if(saisirPoints(p, &p->joueurs[i].score, rep)){
+        if(saisirPoints(p, i, rep)){
             printf("au suivant !\n");
         }else{
             printf("La saisie est incorrecte.\n");
