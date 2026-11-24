@@ -13,6 +13,8 @@ bool creerPartie(Partie *p, const Regle *r) {
     }
     p->regle = *r;
     p->nb_joueurs = 0;
+    Historique *h;
+    initialiserHistorique(h);
     return true;
 }
 
@@ -44,7 +46,15 @@ bool saisirPoints(Partie *p, int indice_joueur, int valeur) {
     j->score = nouveau;
     if (estElimine(&p->regle, j->score)) {
         j->elimine = true;
+        return true;
     }
+
+    Saisie s;
+    s.ancien_score = p->joueurs[indice_joueur].score;
+    s.indice_joueur = indice_joueur;
+    s.valeur = valeur;
+
+    ajouterSaisie(p->historique, s);
 
     return true;
 }

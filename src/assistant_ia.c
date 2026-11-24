@@ -120,6 +120,9 @@ void jouerTour (Partie *p){
     int rep;
 
     for (int i = 0; i < taille; i++){
+        if(p->joueurs[i].elimine){
+            continue;
+        }
         printf("C'est à %s d'entrer son score:\n", p->joueurs[i].nom);
         scanf("%d", &rep);
         if(saisirPoints(p, &p->joueurs[i].score, rep)){
