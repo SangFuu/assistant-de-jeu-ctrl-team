@@ -34,9 +34,10 @@ void afficherClassement(const Partie *p) {
     int ordre[MAX_JOUEURS], rangs[MAX_JOUEURS];
     classer(p, ordre, rangs);
     printf("\nClassement :\n");
-    for (int i = 0; i < p->nb_joueurs; i++) {
+    int nb_jr = p->nb_joueurs;
+    for (int i = 0; i < nb_jr; i++) {
         const Joueur *j = &p->joueurs[ordre[i]];
-        printf("%d. %-30s %6d%s\n", rangs[i], j->nom, j->score,
+        printf("%d. %-30s %6d %s\n", rangs[i], j->nom, j->score,
                j->elimine ? "  (éliminé)" : "");
     }
 }
