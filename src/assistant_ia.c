@@ -267,18 +267,19 @@ bool menuReprendre(Partie *p) {
     printf("Impossible de charger la partie #%d.\n", id_choisi);
     return false;
 }
-void jouerTour (Partie *p){
-    int taille = p->nb_joueurs;
-    int rep;
 
-    for (int i = 0; i < taille; i++){
-        printf("C'est à %s d'entrer son score:\n", p->joueurs[i].nom);
-        scanf("%d", &rep);
-        if(saisirPoints(p, &p->joueurs[i].score, rep)){
-            printf("au suivant !\n");
-        }else{
+void jouerTour(Partie *p) {
+    for (int i = 0; i < p->nb_joueurs; i++) {
+        if (p->joueurs[i].elimine) {
+            continue;                       // un joueur elimine ne joue plus
+        }
+        printf("C'est a %s d'entrer son score :\n", p->joueurs[i].nom);
+        int rep = lireEntier("Points : ");
+        if (saisirPoints(p, i, rep)) {
+            printf("Au suivant !\n");
+        } else {
             printf("La saisie est incorrecte.\n");
-            i--;
+            i--;                            // on redemande au meme joueur
         }
     }
 }
