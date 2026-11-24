@@ -20,6 +20,7 @@ bool ajouterJoueur(Partie *p, const char *nom) {
     for (int i = 0; i < p->nb_joueurs; i++) {
         if (p->joueurs[i].nom == NULL) {
             initialiserJoueur(&p->joueurs[i], nom, p->regle.score_depart);
+            p->nb_joueurs++;
             return true;
         }
     }
