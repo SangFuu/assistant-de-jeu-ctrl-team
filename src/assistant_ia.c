@@ -107,12 +107,27 @@ bool menuReprendre(Partie *p) {
     }
 
     if (chargerPartie(FICHIER_BD_DEFAUT, id_choisi, p)) {
-        printf("Partie #%d chargee (%d joueur%s).\n",
-            id_choisi, p->nb_joueurs, p->nb_joueurs > 1 ? "s" : "");
+        printf("Partie #%d chargee (%d joueur%s).\n", id_choisi, p->nb_joueurs, p->nb_joueurs > 1 ? "s" : "");
         return true;
     }
 
     printf("Impossible de charger la partie #%d.\n", id_choisi);
     return false;
+}
+
+void jouerTour (Partie *p){
+    int taille = p->nb_joueurs;
+    int rep;
+
+    for (int i = 0; i < taille; i++){
+        printf("C'est à %s d'entrer son score:\n", p->joueurs[i].nom);
+        scanf("%d", &rep);
+        if(saisirPoints(p, &p->joueurs[i].score, rep)){
+            printf("au suivant !\n");
+        }else{
+            printf("La saisie est incorrecte.\n");
+            i--;
+        }
+    }
 }
 
