@@ -50,7 +50,7 @@ static Etat etatMenu(Partie *p, int *manche) {
             return ETAT_CHOIX_REGLE;
         case 2:
             if (menuReprendre(p)) {
-                *manche = 1;   // a voir avec khaled
+                *manche = 1;   // la manche n'est pas sauvegardee : on reprend a la manche 1
                 return ETAT_EN_JEU;
             }
             return ETAT_MENU;
