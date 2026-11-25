@@ -1,9 +1,9 @@
+#ifndef JOUEUR_H
+#define JOUEUR_H
+
 #include <stdbool.h>
 
 #define TAILLE_NOM 30
-
-#ifndef JOUEUR_H
-#define JOUEUR_H
 
 typedef struct {
     char nom[TAILLE_NOM];

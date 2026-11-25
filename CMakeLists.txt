@@ -20,17 +20,19 @@ find_package(SQLite3 REQUIRED)
 # le coeur du projet (sans printf ni scanf) dans une bibliotheque statique,
 # utilisee par l'executable ET par les tests
 set(HEADERS
-    "include/regle.h"
-    "include/historique.h"
-    "include/stockage.h"
+        "include/regle.h"
+        "include/classement.h"
+        "include/historique.h"
+        "include/stockage.h"
 )
 
 set(SOURCES # attention pas de main.c !
-    "src/regle.c"
-    "src/joueur.c"
-    "src/partie.c"
-    "src/historique.c"
-    "src/stockage.c"
+        "src/regle.c"
+        "src/classement.c"
+        "src/joueur.c"
+        "src/partie.c"
+        "src/historique.c"
+        "src/stockage.c"
 )
 
 add_library(coeur STATIC ${SOURCES} ${HEADERS})
@@ -52,11 +54,10 @@ add_library(ctrl::interface ALIAS interface)
 
 # le programme principal
 add_executable(assistant_jeu
-    "src/main.c"
-    "src/assistant_ia.c"
+        "src/main.c"
+        "src/assistant_ia.c"
 )
-target_link_libraries(assistant_jeu PRIVATE ctrl::coeur)
-
+target_link_libraries(assistant_jeu PRIVATE ctrl::interface)
 # installation et paquet (cpack)
 install(TARGETS assistant_jeu RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 

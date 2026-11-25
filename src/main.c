@@ -1,6 +1,7 @@
 #include <stdio.h>
+#include <assistant_ia.h>
 
 int main(void) {
-    printf("Hello, World!\n");
+    lancerAssistant();
     return 0;
 }

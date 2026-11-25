@@ -13,18 +13,22 @@ bool creerPartie(Partie *p, const Regle *r) {
     }
     p->regle = *r;
     p->nb_joueurs = 0;
+    initialiserHistorique(&p->historique);
     return true;
 }
 
 bool ajouterJoueur(Partie *p, const char *nom) {
+    if (p->nb_joueurs >= MAX_JOUEURS) {
+        return false;                       // la partie est pleine
+    }
     for (int i = 0; i < p->nb_joueurs; i++) {
-        if (p->joueurs[i].nom == NULL) {
-            initialiserJoueur(&p->joueurs[i], nom, p->regle.score_depart);
-            p->nb_joueurs++;
-            return true;
+        if (strcmp(p->joueurs[i].nom, nom) == 0) {
+            return false;                   // nom deja pris
         }
     }
-    return false; // Le cas ou tous les joueurs ont deja été créé
+    initialiserJoueur(&p->joueurs[p->nb_joueurs], nom, p->regle.score_depart);
+    p->nb_joueurs++;
+    return true;
 }
 
 bool saisirPoints(Partie *p, int indice_joueur, int valeur) {
@@ -40,6 +44,11 @@ bool saisirPoints(Partie *p, int indice_joueur, int valeur) {
     int nouveau;
     if (!appliquerSaisie(&p->regle, j->score, valeur, &nouveau)) {
         return false;
+    }
+
+    Saisie s = {indice_joueur, valeur, j->score, j->elimine};
+    if (!ajouterSaisie(&p->historique, s)) {
+        return false;                       // historique plein
     }
 
     j->score = nouveau;
