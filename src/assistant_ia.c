@@ -43,7 +43,7 @@ void afficherClassement(const Partie *p) {
 
 
 static Etat etatMenu(Partie *p, int *manche) {
-    printf("\n=== Assistant de jeu ===\n");
+    printf("\n-- Assistant de jeu --\n");
     printf("1. Nouvelle partie\n2. Reprendre une partie\n3. Quitter\n");
     switch (lireChoix("Votre choix : ", 1, 3)) {
         case 1:
