@@ -1,43 +1,52 @@
-# Assistant de jeu — Ctrl + Team
+# Board Game Score Assistant (Ctrl + Team)
 
-Assistant en C qui compte les points de n'importe quel jeu à partir d'une seule règle de comptage paramétrable. Les jeux (Blackjack, Uno, 7 Wonders…) ne sont que des réglages par défaut ; le mode Personnalisé permet de décrire son propre jeu.
+A small program in C that keeps the score for board and card games. Instead of coding every game separately, there is one scoring rule that can be configured: Blackjack, Uno, 7 Wonders and the others are just presets of that rule, and the Custom mode lets you describe your own game.
 
-Équipe : SERRAI Adnane, EL FADILY Marwane, FESTAL Samuel, EL ZAATARI Khaled.
+We made it in a team of four for our software engineering course (third year of the Computer Science degree at the University of Poitiers), using Git with merge requests, CMake and GoogleTest.
 
-## Arborescence
+French version of the original README: [README.fr.md](README.fr.md)
 
-```
-CMakeLists.txt
-include/   en-têtes (.h)
-src/       sources (.c)
-tests/     tests unitaires GoogleTest
-build/     généré, non versionné
-```
+## What it does
 
-Le cœur (sans entrée/sortie) est compilé dans la bibliothèque statique `coeur` (alias `ctrl::coeur`), utilisée par l'exécutable `assistant_jeu` et par les tests.
+- Choose a game from the list or describe your own one
+- Add the players and enter the points round after round
+- Undo the last input if someone made a mistake
+- See the leaderboard at any time and at the end of the game
+- Save a game and resume it later (SQLite)
 
-## Compiler, tester, installer
+## The team
+
+- **Marwane El Fadily (me):** the core of the assistant. I wrote `lancerAssistant`, which starts the program and runs the main loop, and the state machine behind it (menu, rule choice, adding players, the game itself, end of game). I also did the leaderboard, with its sorting and its unit tests.
+- **Adnane Serrai:** the configurable scoring rule, user input, the Custom mode, the CMake setup and the GitLab pipeline.
+- **Samuel Festal:** the game turns and the players.
+- **Khaled El Zaatari:** the history with undo, saving and resuming with SQLite, and their tests.
+
+## Build and run
 
 ```bash
 cmake -S . -B build
 cmake --build build
-ctest --test-dir build --output-on-failure
-cmake --install build --prefix install
-cpack --config build/CPackConfig.cmake
+./build/assistant_jeu
 ```
 
-Options :
-- `-DASSISTANT_BUILD_TESTS=OFF` pour ne pas compiler les tests.
-- `-DCMAKE_BUILD_TYPE=Release` pour une version optimisée.
+Run the tests:
 
-GoogleTest (v1.14.0) est utilisé s'il est installé, sinon il est téléchargé automatiquement avec `FetchContent` (connexion internet nécessaire la première fois).
+```bash
+ctest --test-dir build --output-on-failure
+```
 
-## Pipeline GitLab
+GoogleTest is downloaded automatically the first time if it is not installed. You can skip the tests with `-DASSISTANT_BUILD_TESTS=OFF`.
 
-A chaque push, le fichier `.gitlab-ci.yml` lance un pipeline : le job `build` compile le projet avec CMake, puis le job `test` lance `ctest`. Le rapport de tests s'affiche dans l'onglet Tests du pipeline.
+## Project layout
 
-## Travail en équipe
+```
+include/   headers
+src/       sources
+tests/     unit tests (GoogleTest)
+```
 
-- Une branche `feature/...` par fonctionnalité, partie de `dev`.
-- Merge (pas de rebase), merge request relue par un autre membre avant la fusion.
-- Includes avec chevrons : `#include <regle.h>`.
+The core of the program has no input or output, it is built as a static library used by both the program and the tests.
+
+## About this repository
+
+This is the first version, as we presented it on 27 November 2026. The project was first hosted on our university GitLab, so the whole history is here, with the commit messages in French. The `.gitlab-ci.yml` file comes from there.
