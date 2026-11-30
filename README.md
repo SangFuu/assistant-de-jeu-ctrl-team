@@ -6,6 +6,8 @@ We made it in a team of four for our software engineering course (third year of 
 
 French version of the original README: [README.fr.md](README.fr.md)
 
+The project subject (in English): [docs/Board-Game-Assistant-Subject.pdf](docs/Board-Game-Assistant-Subject.pdf)
+
 ## What it does
 
 - Choose a game from the list or describe your own one
@@ -40,6 +42,7 @@ GoogleTest is downloaded automatically the first time if it is not installed. Yo
 ## Project layout
 
 ```
+docs/      project subject (PDF)
 include/   headers
 src/       sources
 tests/     unit tests (GoogleTest)
